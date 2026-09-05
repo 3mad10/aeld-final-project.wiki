@@ -27,7 +27,7 @@ The Agent will be launched automatically at boot using systemd.
 ### 2. Vision pipeline
 The project aims to deploy an AI surveillance system on a raspberry pi 5, the system will consist of the following components:
 The initial pipeline will consist of:
-
+```mermaid
 flowchart LR
     Detector[Human Detector] --> Tracker[Tracker]
     Tracker --> Identifier[Identification Subsystem]
@@ -37,13 +37,13 @@ flowchart LR
 
     AnalyzerA --> EventBus[Event Bus]
     AnalyzerB --> EventBus
-
+```
 The Hardware flow will be a follows:
-
+```mermaid
 flowchart LR
   Camera[Video Camera] -- RTSP/USB --> RPI[Raspberry Pi]
   RPI -- HTTP over TCP/IP --> Dashboard[Show Health State and Detected Anamolies] 
-
+```
 ### 3. Dashboard and REST API
 A web-based dashboard will provide:
 
@@ -54,12 +54,12 @@ A web-based dashboard will provide:
 - Runtime information.
 
 The backend will expose a REST API for communication between the dashboard and the Raspberry Pi.
-
+```mermaid
 flowchart LR
     Dashboard[Web Dashboard] --> Backend[REST API / Backend]
     Backend --> Agent[On-Device Agent]
     Agent --> Runtime[Trackey Runtime]
-
+```
 ## Hardware Architecture
 The system will use the following hardware:
 
@@ -69,11 +69,11 @@ Ethernet or Wi-Fi network.
 USB-C power supply.
 
 The camera will provide an RTSP video stream to the Raspberry Pi.
-
+```mermaid
 flowchart LR
     Camera[Imou Ranger 2 3MP] -- RTSP --> RPI[Raspberry Pi 5]
     RPI -- HTTP / TCP-IP --> Backend[Backend / Dashboard]
-
+```
 The Raspberry Pi will perform the AI processing locally rather than continuously sending video to a remote server.
 
 # Target Build System
@@ -112,7 +112,7 @@ Buildroot or Yocto Repository will be hosted at [This repo](https://github.com/3
 
 Trackey code will be hosted at [Trackey repo](https://github.com/3mad10/Trackey)
 
-On Device Agent Repository [TBD]
+On Device Agent Repository [Trackey Agent repo](https://github.com/3mad10/Trackey-Agent)
 
 
 ## Team project members:
